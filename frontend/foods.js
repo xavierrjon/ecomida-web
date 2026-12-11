@@ -83,13 +83,16 @@ class FoodsManager {
           activeTab !== "active"
             ? `
                 <span class="status-badge ${food.status}">
-                    <span class="material-icons" style="font-size: 16px;">
+                    <span class="material-icons" aria-hidden="true">
                         ${food.status === "consumed" ? "check_circle" : "delete_outline"}
                     </span>
                     ${food.status === "consumed" ? "Consumido" : "Descartado"}
                 </span>
             `
             : "";
+
+        const cardStatus =
+          activeTab === "active" ? expiryStatus : food.status;
 
         // ========== CORREÇÃO: usar campos prontos do backend ==========
         const expiryDateDisplay =
@@ -99,14 +102,14 @@ class FoodsManager {
         // =============================================================
 
         return `
-            <div class="food-card" data-food-id="${food.id}" style="animation-delay: ${index * 0.1}s">
+            <article class="food-card food-card--${cardStatus}" data-food-id="${food.id}" tabindex="0" style="animation-delay: ${index * 0.1}s">
                 <!-- CABEÇALHO -->
                 <div class="food-header">
                     <div class="food-title-section">
-                        <div class="food-title">${this.escapeHtml(food.name)}</div>
-                        <div class="food-category ${food.food_type}">${this.getCategoryLabel(food.food_type)}</div>
+                        <h3 class="food-title">${this.escapeHtml(food.name)}</h3>
+                        <p class="food-category ${food.food_type}">${this.getCategoryLabel(food.food_type)}</p>
+                        ${statusBadge}
                     </div>
-                    ${statusBadge}
 
                     <div class="food-info-grid">
                         <div class="info-item">
@@ -142,24 +145,24 @@ class FoodsManager {
                     ${
                       activeTab === "active"
                         ? `
-                        <button class="action-btn btn-consumed consume-food" data-food-id="${food.id}">
-                            <span class="material-icons">check_circle</span>
+                        <button type="button" class="action-btn btn-consumed consume-food" data-food-id="${food.id}">
+                            <span class="material-icons" aria-hidden="true">check_circle</span>
                             Consumido
                         </button>
-                        <button class="action-btn btn-discarded discard-food" data-food-id="${food.id}">
-                            <span class="material-icons">delete_outline</span>
+                        <button type="button" class="action-btn btn-discarded discard-food" data-food-id="${food.id}">
+                            <span class="material-icons" aria-hidden="true">delete_outline</span>
                             Descartado
                         </button>
                     `
                         : `
-                        <button class="action-btn btn-reactivate reactivate-food" data-food-id="${food.id}">
-                            <span class="material-icons">refresh</span>
+                        <button type="button" class="action-btn btn-reactivate reactivate-food" data-food-id="${food.id}">
+                            <span class="material-icons" aria-hidden="true">refresh</span>
                             Reativar
                         </button>
                     `
                     }
                 </div>
-            </div>
+            </article>
             `;
       })
       .join("");
@@ -174,6 +177,15 @@ class FoodsManager {
 
         const foodId = card.getAttribute("data-food-id");
         this.openEditModal(foodId);
+      });
+
+      // a etiqueta abre a edição também pelo teclado
+      card.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        if (e.target.closest(".action-btn")) return;
+
+        e.preventDefault();
+        this.openEditModal(card.getAttribute("data-food-id"));
       });
     });
 
@@ -315,11 +327,13 @@ class FoodsManager {
     this.currentEditingFood = food;
 
     const modalHTML = `
-            <div class="modal-overlay" id="edit-modal">
+            <div class="modal-overlay" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h3 class="modal-title">Editar Alimento</h3>
-                        <button class="close-modal">&times;</button>
+                        <h3 class="modal-title" id="edit-modal-title">Editar alimento</h3>
+                        <button type="button" class="close-modal" aria-label="Fechar">
+                            <span class="material-icons" aria-hidden="true">close</span>
+                        </button>
                     </div>
                     
                     <form class="edit-form" id="edit-food-form">
@@ -368,12 +382,12 @@ class FoodsManager {
                         </div>
                         
                         <div class="form-actions">
-                            <button type="submit" class="btn-save">Salvar Alterações</button>
+                            <button type="submit" class="btn-save">Salvar alterações</button>
                             <button type="button" class="btn-cancel" id="cancel-edit">Cancelar</button>
                         </div>
                         
                         <button type="button" class="btn-delete-modal" id="delete-food-modal">
-                            <span>Excluir Alimento</span>
+                            Excluir alimento
                         </button>
                     </form>
                 </div>
@@ -595,9 +609,9 @@ class FoodsManager {
     if (foodsList) {
       foodsList.innerHTML = `
                 <div class="empty-state">
-                    <span class="material-icons">kitchen</span>
+                    <span class="material-icons" aria-hidden="true">kitchen</span>
                     <p>Nenhum alimento cadastrado</p>
-                    <p class="empty-state-hint">Toque no botão + para adicionar</p>
+                    <p class="empty-state-hint">Use o botão + para adicionar</p>
                 </div>
             `;
     }
@@ -613,7 +627,7 @@ class FoodsManager {
 
     foodsList.innerHTML = `
             <div class="empty-state">
-                <span class="material-icons">${tab === "active" ? "kitchen" : "inventory_2"}</span>
+                <span class="material-icons" aria-hidden="true">${tab === "active" ? "kitchen" : "inventory_2"}</span>
                 <p>${messages[tab] || "Nenhum alimento"}</p>
             </div>
         `;

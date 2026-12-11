@@ -401,9 +401,11 @@ class EcoMidaApp {
   switchFoodTab(activeTabBtn) {
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.classList.remove("active");
+      btn.setAttribute("aria-selected", "false");
     });
 
     activeTabBtn.classList.add("active");
+    activeTabBtn.setAttribute("aria-selected", "true");
 
     if (window.foodsManager) {
       window.foodsManager.loadFoods();
@@ -483,8 +485,10 @@ class EcoMidaApp {
   updateActiveNav(activeBtn) {
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.classList.remove("active");
+      btn.removeAttribute("aria-current");
     });
     activeBtn.classList.add("active");
+    activeBtn.setAttribute("aria-current", "page");
   }
 
   updateHeaderVisibility(show) {
@@ -691,39 +695,48 @@ class EcoMidaApp {
   }
 
   showNotification(message, type = "info") {
+    const stack = this.getNotificationStack();
+
     const notification = document.createElement("div");
     notification.className = `global-notification ${type}`;
-    notification.innerHTML = `
-            <span class="material-icons">${type === "success" ? "check_circle" : type === "error" ? "error" : "info"}</span>
-            <span>${message}</span>
-        `;
+    notification.setAttribute("role", "status");
 
-    notification.style.cssText = `
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 15px 20px;
-            background: ${type === "success" ? "#4CAF50" : type === "error" ? "#f44336" : "#2196F3"};
-            color: white;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            z-index: 9999;
-            animation: slideIn 0.3s ease;
-        `;
+    const icon = document.createElement("span");
+    icon.className = "material-icons";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent =
+      type === "success" ? "check_circle" : type === "error" ? "error" : "info";
 
-    document.body.appendChild(notification);
+    const text = document.createElement("span");
+    text.textContent = message;
+
+    notification.append(icon, text);
+    stack.appendChild(notification);
 
     setTimeout(() => {
-      notification.style.animation = "slideOut 0.3s ease forwards";
+      notification.classList.add("hide");
       setTimeout(() => {
         if (notification.parentNode) {
           notification.remove();
         }
+        // remove a pilha quando o último aviso sai
+        if (stack.parentNode && !stack.children.length) {
+          stack.remove();
+        }
       }, 300);
     }, 3000);
+  }
+
+  getNotificationStack() {
+    let stack = document.querySelector(".notification-stack");
+    if (!stack) {
+      stack = document.createElement("div");
+      stack.className = "notification-stack";
+      stack.setAttribute("aria-live", "polite");
+      stack.setAttribute("aria-atomic", "false");
+      document.body.appendChild(stack);
+    }
+    return stack;
   }
 
   getExpiryStatus(expiryDate) {
@@ -817,7 +830,7 @@ class EcoMidaApp {
     if (foodsList) {
       foodsList.innerHTML = `
                 <div class="empty-state">
-                    <span class="material-icons">kitchen</span>
+                    <span class="material-icons" aria-hidden="true">kitchen</span>
                     <p>Nenhum alimento cadastrado</p>
                     <p class="empty-state-hint">Clique no botão + para adicionar</p>
                 </div>
@@ -835,7 +848,7 @@ class EcoMidaApp {
 
     foodsList.innerHTML = `
             <div class="empty-state">
-                <span class="material-icons">${tab === "active" ? "kitchen" : "inventory_2"}</span>
+                <span class="material-icons" aria-hidden="true">${tab === "active" ? "kitchen" : "inventory_2"}</span>
                 <p>${messages[tab] || "Nenhum alimento"}</p>
             </div>
         `;
@@ -845,50 +858,3 @@ class EcoMidaApp {
 document.addEventListener("DOMContentLoaded", () => {
   window.app = new EcoMidaApp();
 });
-
-if (!document.getElementById("notification-styles")) {
-  const style = document.createElement("style");
-  style.id = "notification-styles";
-  style.textContent = `
-        @keyframes slideIn {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-        
-        @keyframes slideOut {
-            from { transform: translateX(0); opacity: 1; }
-            to { transform: translateX(100%); opacity: 0; }
-        }
-        
-        .global-notification {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            font-size: 14px;
-            font-weight: 500;
-        }
-        
-        #notification-settings-btn.loading {
-            opacity: 0.7;
-            pointer-events: none;
-        }
-        
-        #notification-settings-btn.loading::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 20px;
-            height: 20px;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-top-color: white;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            transform: translate(-50%, -50%);
-        }
-        
-        @keyframes spin {
-            0% { transform: translate(-50%, -50%) rotate(0deg); }
-            100% { transform: translate(-50%, -50%) rotate(360deg); }
-        }
-    `;
-  document.head.appendChild(style);
-}

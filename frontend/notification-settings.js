@@ -124,10 +124,10 @@ class NotificationSettings {
     getSettingsHTML() {
         return `
         <div class="screen-header">
-            <button class="back-btn" id="back-from-settings">
-                <span class="material-icons">arrow_back</span>
+            <button type="button" class="back-btn" id="back-from-settings" aria-label="Voltar">
+                <span class="material-icons" aria-hidden="true">arrow_back</span>
             </button>
-            <h2>Configurações de Alertas</h2>
+            <h2>Configurações de alertas</h2>
         </div>
 
         <div class="settings-container">
@@ -136,14 +136,14 @@ class NotificationSettings {
                 <div class="setting-group">
                     <div class="setting-item toggle-setting">
                         <div class="setting-info">
-                            <span class="material-icons">notifications</span>
+                            <span class="material-icons" aria-hidden="true">notifications</span>
                             <div>
-                                <h3>Alertas Ativos</h3>
+                                <h3>Alertas ativos</h3>
                                 <p>Receber alertas sobre alimentos próximos do vencimento</p>
                             </div>
                         </div>
                         <label class="switch">
-                            <input type="checkbox" id="notifications-enabled" checked>
+                            <input type="checkbox" id="notifications-enabled" checked aria-label="Alertas ativos">
                             <span class="slider"></span>
                         </label>
                     </div>
@@ -153,13 +153,13 @@ class NotificationSettings {
                 <div class="setting-group">
                     <div class="setting-item">
                         <div class="setting-info">
-                            <span class="material-icons">event</span>
+                            <span class="material-icons" aria-hidden="true">event</span>
                             <div>
-                                <h3>Dias de Antecedência</h3>
+                                <h3>Dias de antecedência</h3>
                                 <p>Quantos dias antes do vencimento receber os alertas</p>
                             </div>
                         </div>
-                        <select id="days-before" class="setting-select">
+                        <select id="days-before" class="setting-select" aria-label="Dias de antecedência">
                             <option value="1">1 dia antes</option>
                             <option value="2">2 dias antes</option>
                             <option value="3" selected>3 dias antes</option>
@@ -171,46 +171,46 @@ class NotificationSettings {
 
                 <!-- TIPOS DE NOTIFICAÇÃO -->
                 <div class="setting-group">
-                    <h3 class="setting-subtitle">Tipos de Notificação</h3>
+                    <h3 class="setting-subtitle">Tipos de notificação</h3>
                     
                     <div class="setting-item toggle-setting">
                         <div class="setting-info">
-                            <span class="material-icons">notifications_active</span>
+                            <span class="material-icons" aria-hidden="true">notifications_active</span>
                             <div>
-                                <h3>Notificações Push</h3>
+                                <h3>Notificações push</h3>
                                 <p>Alertas no navegador e dispositivo</p>
                             </div>
                         </div>
                         <label class="switch">
-                            <input type="checkbox" id="push-notifications" checked>
+                            <input type="checkbox" id="push-notifications" checked aria-label="Notificações push">
                             <span class="slider"></span>
                         </label>
                     </div>
 
                     <div class="setting-item toggle-setting">
                         <div class="setting-info">
-                            <span class="material-icons">email</span>
+                            <span class="material-icons" aria-hidden="true">email</span>
                             <div>
-                                <h3>Notificações por Email</h3>
+                                <h3>Notificações por email</h3>
                                 <p>Alertas enviados para seu email</p>
                             </div>
                         </div>
                         <label class="switch">
-                            <input type="checkbox" id="email-notifications">
+                            <input type="checkbox" id="email-notifications" aria-label="Notificações por email">
                             <span class="slider"></span>
                         </label>
                     </div>
 
                     <div class="setting-item toggle-setting">
                         <div class="setting-info">
-                            <span class="material-icons">volume_up</span>
+                            <span class="material-icons" aria-hidden="true">volume_up</span>
                             <div>
-                                <h3>Som de Alerta</h3>
+                                <h3>Som de alerta</h3>
                                 <p>Reproduzir som quando houver notificações</p>
                             </div>
                         </div>
                         <label class="switch">
-                            <input type="checkbox" id="alert-sound" checked>
+                            <input type="checkbox" id="alert-sound" checked aria-label="Som de alerta">
                             <span class="slider"></span>
                         </label>
                     </div>
@@ -220,14 +220,14 @@ class NotificationSettings {
                 <div class="setting-group">
                     <div class="setting-item toggle-setting">
                         <div class="setting-info">
-                            <span class="material-icons">nights_stay</span>
+                            <span class="material-icons" aria-hidden="true">nights_stay</span>
                             <div>
-                                <h3>Horário Silencioso</h3>
+                                <h3>Horário silencioso</h3>
                                 <p>Não receber notificações durante a noite</p>
                             </div>
                         </div>
                         <label class="switch">
-                            <input type="checkbox" id="quiet-hours-enabled">
+                            <input type="checkbox" id="quiet-hours-enabled" aria-label="Horário silencioso">
                             <span class="slider"></span>
                         </label>
                     </div>
@@ -235,11 +235,11 @@ class NotificationSettings {
                     <div class="quiet-hours-settings" id="quiet-hours-settings" style="display: none;">
                         <div class="time-inputs">
                             <div class="time-input">
-                                <label>Início</label>
+                                <label for="quiet-hours-start">Início</label>
                                 <input type="time" id="quiet-hours-start" value="22:00">
                             </div>
                             <div class="time-input">
-                                <label>Término</label>
+                                <label for="quiet-hours-end">Término</label>
                                 <input type="time" id="quiet-hours-end" value="08:00">
                             </div>
                         </div>
@@ -249,18 +249,18 @@ class NotificationSettings {
                 <!-- AÇÕES -->
                 <div class="setting-actions">
                     <button type="button" id="test-notification" class="btn-secondary">
-                        <span class="material-icons">notifications</span>
-                        Testar Notificação
+                        <span class="material-icons" aria-hidden="true">notifications</span>
+                        Testar notificação
                     </button>
                     <button type="submit" class="btn-primary">
-                        <span class="material-icons">save</span>
-                        Salvar Configurações
+                        <span class="material-icons" aria-hidden="true">save</span>
+                        Salvar configurações
                     </button>
                 </div>
             </form>
 
             <div id="save-feedback" class="save-feedback hidden">
-                <span class="material-icons">check_circle</span>
+                <span class="material-icons" aria-hidden="true">check_circle</span>
                 <span>Configurações salvas com sucesso!</span>
             </div>
         </div>
@@ -396,13 +396,13 @@ class NotificationSettings {
 
         if (success) {
             feedback.innerHTML = `
-                <span class="material-icons" style="color: #4CAF50;">check_circle</span>
+                <span class="material-icons" aria-hidden="true">check_circle</span>
                 <span>Configurações salvas com sucesso!</span>
             `;
             feedback.className = 'save-feedback success';
         } else {
             feedback.innerHTML = `
-                <span class="material-icons" style="color: #f44336;">error</span>
+                <span class="material-icons" aria-hidden="true">error</span>
                 <span>${message || 'Erro ao salvar configurações'}</span>
             `;
             feedback.className = 'save-feedback error';
