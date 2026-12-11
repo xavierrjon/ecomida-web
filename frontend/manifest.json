@@ -4,8 +4,8 @@
   "description": "Gerencie a validade dos seus alimentos e receba dicas de armazenamento",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#4CAF50",
+  "background_color": "#E8E0C0",
+  "theme_color": "#E8E0C0",
   "orientation": "portrait",
   "icons": [
     {

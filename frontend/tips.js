@@ -71,13 +71,13 @@ class TipsManager {
         }
 
         tipsList.innerHTML = filteredTips.map((tip, index) => `
-            <div class="tip-card" data-tip-id="${tip.id}" style="animation-delay: ${index * 0.1}s">
+            <article class="tip-card" data-tip-id="${tip.id}" style="animation-delay: ${index * 0.1}s">
                 <div class="tip-header">
                     <h3 class="tip-title">${this.escapeHtml(tip.title)}</h3>
                     <div class="tip-actions">
-                        <button class="icon-btn favorite-btn ${this.favoriteTips.has(tip.id) ? 'favorited' : ''}" 
-                                data-tip-id="${tip.id}" title="${this.favoriteTips.has(tip.id) ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}">
-                            <span class="material-icons">${this.favoriteTips.has(tip.id) ? 'favorite' : 'favorite_border'}</span>
+                        <button type="button" class="favorite-btn ${this.favoriteTips.has(tip.id) ? 'favorited' : ''}" 
+                                data-tip-id="${tip.id}" aria-label="${this.favoriteTips.has(tip.id) ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}" title="${this.favoriteTips.has(tip.id) ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}">
+                            <span class="material-icons" aria-hidden="true">${this.favoriteTips.has(tip.id) ? 'favorite' : 'favorite_border'}</span>
                         </button>
                     </div>
                 </div>
@@ -89,7 +89,7 @@ class TipsManager {
                 <div class="tip-content">
                     ${this.formatTipContent(tip.content)}
                 </div>
-            </div>
+            </article>
         `).join('');
 
         this.attachTipCardEvents();
@@ -152,10 +152,12 @@ class TipsManager {
             if (this.favoriteTips.has(tipId)) {
                 favoriteBtn.classList.add('favorited');
                 favoriteBtn.title = 'Remover dos favoritos';
+                favoriteBtn.setAttribute('aria-label', 'Remover dos favoritos');
                 icon.textContent = 'favorite';
             } else {
                 favoriteBtn.classList.remove('favorited');
                 favoriteBtn.title = 'Adicionar aos favoritos';
+                favoriteBtn.setAttribute('aria-label', 'Adicionar aos favoritos');
                 icon.textContent = 'favorite_border';
             }
         }
@@ -210,7 +212,7 @@ class TipsManager {
         const tipsList = document.getElementById('tips-list');
         tipsList.innerHTML = `
             <div class="empty-state">
-                <span class="material-icons">tips_and_updates</span>
+                <span class="material-icons" aria-hidden="true">tips_and_updates</span>
                 <p>Nenhuma dica disponível</p>
                 <p class="empty-state-hint">As dicas aparecerão aqui em breve</p>
             </div>
@@ -222,7 +224,7 @@ class TipsManager {
         if (this.currentCategory === 'favorites') {
             tipsList.innerHTML = `
                 <div class="empty-state">
-                    <span class="material-icons">favorite_border</span>
+                    <span class="material-icons" aria-hidden="true">favorite_border</span>
                     <p>Nenhuma dica favoritada</p>
                     <p class="empty-state-hint">Toque no coração para adicionar favoritas</p>
                 </div>
@@ -233,7 +235,7 @@ class TipsManager {
         const categoryLabel = this.getCategoryLabel(this.currentCategory);
         tipsList.innerHTML = `
             <div class="empty-state">
-                <span class="material-icons">search</span>
+                <span class="material-icons" aria-hidden="true">search</span>
                 <p>Nenhuma dica para ${categoryLabel}</p>
                 <p class="empty-state-hint">Tente outra categoria</p>
             </div>

@@ -391,24 +391,7 @@ Deseja tentar as notificações no navegador mesmo assim?
             const badge = document.createElement('div');
             badge.className = 'alert-badge';
             badge.textContent = count > 9 ? '9+' : count;
-            badge.style.cssText = `
-                position: absolute;
-                top: -5px;
-                right: -5px;
-                background: #ff4444;
-                color: white;
-                border-radius: 50%;
-                width: 20px;
-                height: 20px;
-                font-size: 12px;
-                font-weight: bold;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                z-index: 100;
-            `;
-
-            alertBtn.style.position = 'relative';
+            badge.setAttribute('aria-label', `${count} alertas de validade`);
             alertBtn.appendChild(badge);
         }
     }

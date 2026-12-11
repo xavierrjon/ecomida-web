@@ -177,10 +177,10 @@ class ProfileManager {
     getProfileHTML() {
         return `
         <div class="screen-header">
-            <button class="back-btn" id="back-from-profile">
-                <span class="material-icons">arrow_back</span>
+            <button type="button" class="back-btn" id="back-from-profile" aria-label="Voltar">
+                <span class="material-icons" aria-hidden="true">arrow_back</span>
             </button>
-            <h2 id="title-from-profile">Meu Perfil</h2>
+            <h2 id="title-from-profile">Meu perfil</h2>
         </div>
 
         <div class="profile-container">
@@ -189,19 +189,19 @@ class ProfileManager {
                 <div class="profile-header">
                     <div class="avatar-section">
                         <div class="avatar">
-                            <span class="material-icons">account_circle</span>
+                            <span class="material-icons" aria-hidden="true">account_circle</span>
                         </div>
-                        <h3 id="profile-username">Carregando...</h3>
-                        <p id="profile-email">Carregando...</p>
+                        <h3 id="profile-username">Carregando…</h3>
+                        <p id="profile-email">Carregando…</p>
                     </div>
                 </div>
 
                 <!-- INFORMAÇÕES PESSOAIS -->
                 <div class="setting-group">
-                    <h3 class="setting-subtitle">Informações Pessoais</h3>
+                    <h3 class="setting-subtitle">Informações pessoais</h3>
                     
                     <div class="input-group">
-                        <label for="profile-username-input">Nome de Usuário</label>
+                        <label for="profile-username-input">Nome de usuário</label>
                         <input type="text" id="profile-username-input" required>
                     </div>
                     
@@ -216,42 +216,42 @@ class ProfileManager {
                     <h3 class="setting-subtitle">Segurança</h3>
                     
                     <div class="input-group">
-                        <label for="current-password">Senha Atual</label>
+                        <label for="current-password">Senha atual</label>
                         <input type="password" id="current-password" placeholder="Digite sua senha atual">
                     </div>
                     
                     <div class="input-group">
-                        <label for="new-password">Nova Senha</label>
+                        <label for="new-password">Nova senha</label>
                         <input type="password" id="new-password" placeholder="Digite a nova senha (mín. 6 caracteres)">
                     </div>
                     
                     <div class="input-group">
-                        <label for="confirm-password">Confirmar Nova Senha</label>
+                        <label for="confirm-password">Confirmar nova senha</label>
                         <input type="password" id="confirm-password" placeholder="Confirme a nova senha">
                     </div>
                     
-                    <button type="button" id="change-password-btn" class="btn-secondary" style="margin-top: 1rem;">
-                        <span class="material-icons" style="font-size: 18px;">lock_reset</span>
-                        Alterar Senha
+                    <button type="button" id="change-password-btn" class="btn-secondary">
+                        <span class="material-icons" aria-hidden="true">lock_reset</span>
+                        Alterar senha
                     </button>
                 </div>
 
                 <!-- AÇÕES -->
                 <div class="profile-actions">
                     <button type="submit" class="btn-primary">
-                        <span class="material-icons">save</span>
-                        Salvar Alterações
+                        <span class="material-icons" aria-hidden="true">save</span>
+                        Salvar alterações
                     </button>
                     
                     <button type="button" id="logout-btn" class="btn-danger">
-                        <span class="material-icons">logout</span>
-                        Sair da Conta
+                        <span class="material-icons" aria-hidden="true">logout</span>
+                        Sair da conta
                     </button>
                 </div>
             </form>
 
             <div id="profile-feedback" class="save-feedback hidden">
-                <span class="material-icons">check_circle</span>
+                <span class="material-icons" aria-hidden="true">check_circle</span>
                 <span>Perfil atualizado com sucesso!</span>
             </div>
         </div>
@@ -388,13 +388,13 @@ class ProfileManager {
 
         if (success) {
             feedback.innerHTML = `
-                <span class="material-icons" style="color: #4CAF50;">check_circle</span>
+                <span class="material-icons" aria-hidden="true">check_circle</span>
                 <span>${message}</span>
             `;
             feedback.className = 'save-feedback success';
         } else {
             feedback.innerHTML = `
-                <span class="material-icons" style="color: #f44336;">error</span>
+                <span class="material-icons" aria-hidden="true">error</span>
                 <span>${message}</span>
             `;
             feedback.className = 'save-feedback error';
